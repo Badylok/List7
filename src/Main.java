@@ -28,6 +28,9 @@ class List7 {
 
         System.out.println("Task 2f");
         testInsertRandom();
+
+        System.out.println("Task 2g");
+        testDeleteBeginning();
     }
 
     static void runTask2a() {
@@ -150,6 +153,28 @@ class List7 {
         long startLinked = System.currentTimeMillis();
         for (int i = 0; i < OPS_COUNT; i++) {
             linkedList.add(random.nextInt(linkedList.size()), 100);
+        }
+        long endLinked = System.currentTimeMillis();
+
+        System.out.println(endArray - startArray);
+        System.out.println(endLinked - startLinked);
+    }
+
+    static void testDeleteBeginning() {
+        List<Integer> arrayList = new ArrayList<>();
+        List<Integer> linkedList = new LinkedList<>();
+        populateList(arrayList, LIST_SIZE);
+        populateList(linkedList, LIST_SIZE);
+
+        long startArray = System.currentTimeMillis();
+        for (int i = 0; i < OPS_COUNT; i++) {
+            arrayList.remove(0);
+        }
+        long endArray = System.currentTimeMillis();
+
+        long startLinked = System.currentTimeMillis();
+        for (int i = 0; i < OPS_COUNT; i++) {
+            linkedList.remove(0);
         }
         long endLinked = System.currentTimeMillis();
 
