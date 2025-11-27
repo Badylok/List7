@@ -13,6 +13,9 @@ class List7 {
 
         System.out.println("Task 2b");
         runTask2b();
+
+        System.out.println("Task 2c");
+        runTask2c();
     }
 
     static void runTask2a() {
@@ -56,5 +59,23 @@ class List7 {
         }
 
         System.out.println(numbers);
+    }
+
+    static void runTask2c() {
+        List<String> words = new ArrayList<>();
+        words.add("I");
+        words.add("love");
+        words.add("chocolate");
+        words.add("ice");
+        words.add("cream");
+
+        StringBuilder sentence = new StringBuilder();
+        for (int i = 0; i < words.size(); i++) {
+            sentence.append(words.get(i));
+            if (i < words.size() - 1) {
+                sentence.append(" ");
+            }
+        }
+        System.out.println(sentence.toString());
     }
 }
