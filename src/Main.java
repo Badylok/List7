@@ -22,6 +22,9 @@ class List7 {
 
         System.out.println("Task 2d");
         testAccess();
+
+        System.out.println("Task 2e");
+        testInsertBeginning();
     }
 
     static void runTask2a() {
@@ -100,6 +103,28 @@ class List7 {
         long startLinked = System.currentTimeMillis();
         for (int i = 0; i < OPS_COUNT; i++) {
             linkedList.get(random.nextInt(LIST_SIZE));
+        }
+        long endLinked = System.currentTimeMillis();
+
+        System.out.println(endArray - startArray);
+        System.out.println(endLinked - startLinked);
+    }
+
+    static void testInsertBeginning() {
+        List<Integer> arrayList = new ArrayList<>();
+        List<Integer> linkedList = new LinkedList<>();
+        populateList(arrayList, LIST_SIZE);
+        populateList(linkedList, LIST_SIZE);
+
+        long startArray = System.currentTimeMillis();
+        for (int i = 0; i < OPS_COUNT; i++) {
+            arrayList.add(0, 100);
+        }
+        long endArray = System.currentTimeMillis();
+
+        long startLinked = System.currentTimeMillis();
+        for (int i = 0; i < OPS_COUNT; i++) {
+            linkedList.add(0, 100);
         }
         long endLinked = System.currentTimeMillis();
 
