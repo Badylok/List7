@@ -31,6 +31,10 @@ class List7 {
 
         System.out.println("Task 2g");
         testDeleteBeginning();
+
+        System.out.println("Task 2h");
+        System.out.println("ArrayList faster for random access.");
+        System.out.println("LinkedList faster for beginning modifications.");
     }
 
     static void runTask2a() {
