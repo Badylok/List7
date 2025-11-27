@@ -41,6 +41,10 @@ class List7 {
 
         System.out.println("Task 2j");
         System.out.println(isPrime(7));
+
+        System.out.println("Task 2k");
+        int[] arr = {10, 5, 20, 8, 15};
+        System.out.println(findSecondLargest(arr));
     }
 
     static void runTask2a() {
@@ -215,5 +219,22 @@ class List7 {
             if (number % i == 0) return false;
         }
         return true;
+    }
+
+    static int findSecondLargest(int[] arr) {
+        if (arr.length < 2) return Integer.MIN_VALUE;
+
+        int largest = Integer.MIN_VALUE;
+        int secondLargest = Integer.MIN_VALUE;
+
+        for (int num : arr) {
+            if (num > largest) {
+                secondLargest = largest;
+                largest = num;
+            } else if (num > secondLargest && num != largest) {
+                secondLargest = num;
+            }
+        }
+        return secondLargest;
     }
 }
