@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
@@ -6,6 +7,8 @@ import java.util.Scanner;
 class List7 {
     static final Scanner scanner = new Scanner(System.in);
     static final Random random = new Random();
+    static final int LIST_SIZE = 1_000_000;
+    static final int OPS_COUNT = 10_000;
 
     static void main(String[] args) {
         System.out.println("Task 2a");
@@ -16,6 +19,9 @@ class List7 {
 
         System.out.println("Task 2c");
         runTask2c();
+
+        System.out.println("Task 2d");
+        testAccess();
     }
 
     static void runTask2a() {
@@ -77,5 +83,33 @@ class List7 {
             }
         }
         System.out.println(sentence.toString());
+    }
+
+    static void testAccess() {
+        List<Integer> arrayList = new ArrayList<>();
+        List<Integer> linkedList = new LinkedList<>();
+        populateList(arrayList, LIST_SIZE);
+        populateList(linkedList, LIST_SIZE);
+
+        long startArray = System.currentTimeMillis();
+        for (int i = 0; i < OPS_COUNT; i++) {
+            arrayList.get(random.nextInt(LIST_SIZE));
+        }
+        long endArray = System.currentTimeMillis();
+
+        long startLinked = System.currentTimeMillis();
+        for (int i = 0; i < OPS_COUNT; i++) {
+            linkedList.get(random.nextInt(LIST_SIZE));
+        }
+        long endLinked = System.currentTimeMillis();
+
+        System.out.println(endArray - startArray);
+        System.out.println(endLinked - startLinked);
+    }
+
+    static void populateList(List<Integer> list, int size) {
+        for (int i = 0; i < size; i++) {
+            list.add(i);
+        }
     }
 }
