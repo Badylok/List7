@@ -10,6 +10,9 @@ class List7 {
     static void main(String[] args) {
         System.out.println("Task 2a");
         runTask2a();
+
+        System.out.println("Task 2b");
+        runTask2b();
     }
 
     static void runTask2a() {
@@ -27,5 +30,31 @@ class List7 {
             System.out.println();
             names.remove(0);
         }
+    }
+
+    static void runTask2b() {
+        System.out.print("Enter n: ");
+        int n = 0;
+        if (scanner.hasNextInt()) {
+            n = scanner.nextInt();
+        } else {
+            scanner.next();
+        }
+
+        List<Integer> numbers = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            numbers.add(random.nextInt(10) + 1);
+        }
+
+        System.out.println(numbers);
+
+        int size = numbers.size();
+        for (int i = 0; i < size / 2; i++) {
+            int temp = numbers.get(i);
+            numbers.set(i, numbers.get(size - 1 - i));
+            numbers.set(size - 1 - i, temp);
+        }
+
+        System.out.println(numbers);
     }
 }
