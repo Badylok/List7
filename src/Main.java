@@ -35,6 +35,9 @@ class List7 {
         System.out.println("Task 2h");
         System.out.println("ArrayList faster for random access.");
         System.out.println("LinkedList faster for beginning modifications.");
+
+        System.out.println("Task 2i");
+        System.out.println(countVowels("Hello World"));
     }
 
     static void runTask2a() {
@@ -190,5 +193,16 @@ class List7 {
         for (int i = 0; i < size; i++) {
             list.add(i);
         }
+    }
+
+    static int countVowels(String input) {
+        int count = 0;
+        String lower = input.toLowerCase();
+        for (char c : lower.toCharArray()) {
+            if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {
+                count++;
+            }
+        }
+        return count;
     }
 }
