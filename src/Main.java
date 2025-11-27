@@ -38,6 +38,9 @@ class List7 {
 
         System.out.println("Task 2i");
         System.out.println(countVowels("Hello World"));
+
+        System.out.println("Task 2j");
+        System.out.println(isPrime(7));
     }
 
     static void runTask2a() {
@@ -204,5 +207,13 @@ class List7 {
             }
         }
         return count;
+    }
+
+    static boolean isPrime(int number) {
+        if (number <= 1) return false;
+        for (int i = 2; i <= Math.sqrt(number); i++) {
+            if (number % i == 0) return false;
+        }
+        return true;
     }
 }
